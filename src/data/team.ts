@@ -17,12 +17,14 @@ export const board: Member[] = [
   {
     name: 'M Vaishnavi Sai',
     role: 'Chairperson',
+    photo: 'team/vaishnavi.jpg',
     linkedin: 'https://www.linkedin.com/in/vaishnavi-sai-810366369',
     quote: 'Be yourself; everyone else is already taken.',
   },
   {
     name: 'Siddharth S',
     role: 'Co-Secretary and Technical Head',
+    photo: 'team/siddharth.jpg',
     team: 'Tech',
     linkedin: 'https://www.linkedin.com/in/siddharth-s-9b356531a',
     github: 'https://github.com/zeus446',
@@ -38,12 +40,14 @@ export const board: Member[] = [
   {
     name: 'A J Madhoomitha',
     role: 'Head of Operations',
+    photo: 'team/madhoomitha.jpg',
     team: 'Operations',
     quote: 'Driven by purpose, inspired by possibilities.',
   },
   {
     name: 'A S Akkilesh Kumaar',
     role: 'Head of Entrepreneurship',
+    photo: 'team/akkilesh.jpg',
     team: 'Entrepreneurship',
     linkedin: 'https://www.linkedin.com/in/akkilesh-kumaar-a0b17a355',
     quote: "Somewhere between changing the world and figuring out what I'm doing tomorrow.",
@@ -51,6 +55,7 @@ export const board: Member[] = [
   {
     name: 'Vijeta Sargam',
     role: 'Co-Head of Entrepreneurship',
+    photo: 'team/vijeta.jpg',
     team: 'Entrepreneurship',
     linkedin: 'https://www.linkedin.com/in/vijeta-sargam',
     quote: 'Be cool 😎',
@@ -65,6 +70,7 @@ export const board: Member[] = [
   {
     name: 'Diksha Jain',
     role: 'Associate Lead, Creatives',
+    photo: 'team/diksha.jpg',
     team: 'Design and Creatives',
     linkedin: 'https://www.linkedin.com/in/jaindikshaa',
     quote: "Remember the colors that make you 'you', and paint them proudly.",
