@@ -10,7 +10,7 @@ Flagship event: Pitch Perfect. Pitch Perfect 1.0 ran 2-3 September 2024 (expert 
 IEEEXtreme 20.0: IEEE's global 24-hour programming competition, held 31 October 2026. The chapter ran an on-campus venue at SRM with proctors on site. Teams of up to three IEEE student members; IEEE student membership is required to compete in IEEEXtreme.
 Next event: being planned; students can leave their details on the site's join form to hear first.
 Recruitment: closed right now. When it opens it will be announced on Instagram @ieeetems_srm; the exact date isn't decided, so never guess one. Open to all departments and years. For sponsorship, collaborations, speaking or press, use the contact form at the end of this site. IEEE membership is separate; to get IEEE member benefits, join IEEE at ieee.org/membership/join and add TEMS as a society.
-2026 board: Keshava AK (Chairperson), Amaeya Sesha Narayanan (Vice Chairperson), Mohamed Basheer (Secretary), Prakhar Srivastava (Treasurer), Tamil Adhavan (Technical Lead), Kanishq Goud (R&D Lead), Shrinesh T M (Events Lead), Sarathi Chandran R (Entrepreneurship Lead), Akshaya KV (Public Relations Lead), Prashanth Reddy (Social Media Lead), Didhiti Rai (Industry Connect Lead), Ayisha Hemni K (Creative Lead), Aryan Gupta (Sponsorship Lead). Founding advisor: Abishai Gosula.
+Current board: M Vaishnavi Sai (Chairperson), Siddharth S (Co-Secretary and Technical Head), A J Madhoomitha (Head of Operations), A S Akkilesh Kumaar (Head of Entrepreneurship), Vijeta Sargam (Co-Head of Entrepreneurship), Kaartish Maheswaran (Head of Design), Diksha Jain (Associate Lead, Creatives). Founding advisor: Abishai Gosula.
 Contact: Instagram @ieeetems_srm, LinkedIn company page "IEEE TEMS SRM".
 `.trim()
 

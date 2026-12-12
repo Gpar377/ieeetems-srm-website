@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Matter from 'matter-js'
-import { advisors, board, type Member } from '../data/team'
+import { advisors, board, initials, type Member } from '../data/team'
 import { reducedMotion } from '../lib/motion'
 
 type Item = { kind: 'member'; m: Member } | { kind: 'sticker'; text: string; tone: 'blue' | 'marker' | 'line' }
@@ -161,7 +161,11 @@ function Wall({ items }: { items: Item[] }) {
         {items.map((it, i) =>
           it.kind === 'member' ? (
             <div className="polaroid" key={it.m.name} ref={(el) => { els.current[i] = el }}>
-              <img src={it.m.photo} alt="" draggable={false} width="560" height="700" />
+              {it.m.photo ? (
+                <img src={it.m.photo} alt="" draggable={false} width="560" height="700" />
+              ) : (
+                <span className="initials" aria-hidden="true">{initials(it.m.name)}</span>
+              )}
               <span className="polaroid__name">{it.m.name}</span>
               <span className="polaroid__role">{it.m.role}</span>
             </div>
@@ -177,6 +181,28 @@ function Wall({ items }: { items: Item[] }) {
   )
 }
 
+/** One person in the list view. Links to LinkedIn (or GitHub) when they gave one. */
+function GridCard({ m }: { m: Member }) {
+  const href = m.linkedin ?? m.github
+  const inner = (
+    <>
+      {m.photo ? (
+        <img src={m.photo} alt="" loading="lazy" width="560" height="700" />
+      ) : (
+        <span className="initials initials--lg" aria-hidden="true">{initials(m.name)}</span>
+      )}
+      <span className="gt__name">{m.name}</span>
+      <span className="gt__role">{m.role}</span>
+      {m.quote && <span className="gt__quote">{m.quote}</span>}
+    </>
+  )
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="gt">{inner}</a>
+  ) : (
+    <div className="gt">{inner}</div>
+  )
+}
+
 export function TeamWall() {
   const [view, setView] = useState<'pile' | 'list'>(() => (typeof window !== 'undefined' && reducedMotion() ? 'list' : 'pile'))
   const [items] = useState<Item[]>(() => {
@@ -188,7 +214,7 @@ export function TeamWall() {
     <section id="team" className="team" aria-labelledby="team-h">
       <div className="team__head">
         <h2 id="team-h" className="display">The board</h2>
-        <p className="lede">Thirteen people running the chapter in 2026. Grab one and throw them around, they're used to it.</p>
+        <p className="lede">The people running the chapter this year. Grab one and throw them around, they're used to it.</p>
         <div className="seg" role="group" aria-label="Team view">
           <button aria-pressed={view === 'pile'} onClick={() => setView('pile')}>Pile</button>
           <button aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
@@ -201,7 +227,7 @@ export function TeamWall() {
           {/* Same people, readable by screen readers and keyboard. */}
           <ul className="visually-hidden">
             {board.map((m) => (
-              <li key={m.name}>{m.linkedin ? <a href={m.linkedin}>{m.name}, {m.role}</a> : `${m.name}, ${m.role}`}</li>
+              <li key={m.name}>{(m.linkedin ?? m.github) ? <a href={m.linkedin ?? m.github}>{m.name}, {m.role}</a> : `${m.name}, ${m.role}`}</li>
             ))}
           </ul>
         </div>
@@ -209,11 +235,7 @@ export function TeamWall() {
         <ul className="grid-team">
           {board.map((m) => (
             <li key={m.name}>
-              <a href={m.linkedin ?? undefined} target="_blank" rel="noopener noreferrer" className="gt">
-                <img src={m.photo} alt="" loading="lazy" width="560" height="700" />
-                <span className="gt__name">{m.name}</span>
-                <span className="gt__role">{m.role}</span>
-              </a>
+              <GridCard m={m} />
             </li>
           ))}
         </ul>
