@@ -57,6 +57,7 @@ void main() {
 
 const FRAG = /* glsl */ `
 uniform float uDim;
+uniform float uLight;
 varying float vAlpha;
 varying vec3 vColor;
 varying float vHot;
@@ -66,11 +67,19 @@ void main() {
   if (r > 0.5) discard;
   float a = smoothstep(0.5, 0.0, r);
   vec3 col = mix(vColor, vec3(1.0, 0.81, 0.2), vHot);
-  gl_FragColor = vec4(col * a, a * vAlpha * uDim);
+  if (uLight > 0.5) {
+    // Light theme: glow disappears on white, so draw solid IEEE-blue dots instead.
+    vec3 ink = mix(vec3(0.0, 0.24, 0.42), vec3(0.0, 0.44, 0.72), vColor.g);
+    ink = mix(ink, vec3(0.85, 0.6, 0.0), vHot);
+    float edge = smoothstep(0.5, 0.25, r);
+    gl_FragColor = vec4(ink, edge * vAlpha * uDim * 0.85);
+  } else {
+    gl_FragColor = vec4(col * a, a * vAlpha * uDim);
+  }
 }
 `
 
-type Opts = { count: number; logoUrl: string; reducedMotion: boolean }
+type Opts = { count: number; logoUrl: string; reducedMotion: boolean; light: boolean }
 
 export class GearField {
   private renderer: THREE.WebGLRenderer
@@ -147,7 +156,7 @@ export class GearField {
       fragmentShader: FRAG,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: this.opts.light ? THREE.NormalBlending : THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
         uScatter: { value: 0 },
@@ -157,6 +166,7 @@ export class GearField {
         uMouseStrength: { value: 0 },
         uMotion: { value: this.opts.reducedMotion ? 0 : 1 },
         uDim: { value: 1 },
+        uLight: { value: this.opts.light ? 1 : 0 },
       },
     })
     this.group.add(new THREE.Points(geo, this.material))
@@ -224,6 +234,15 @@ export class GearField {
 
     this.camera.position.z = this.camZ
     this.renderer.render(this.scene, this.camera)
+  }
+
+  /** Switch between glowing particles (dark) and solid ink dots (light). */
+  setLight(light: boolean) {
+    this.opts.light = light
+    if (!this.material) return
+    this.material.uniforms.uLight.value = light ? 1 : 0
+    this.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending
+    this.material.needsUpdate = true
   }
 
   dispose() {

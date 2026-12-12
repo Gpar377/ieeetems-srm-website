@@ -4,6 +4,8 @@ The chapter site. The hero is the TEMS logo rebuilt from ~34,000 WebGL particles
 
 Vite + React + TypeScript · Three.js (custom shaders) · GSAP ScrollTrigger · Lenis · Matter.js · two Vercel serverless functions. Font: Archivo (variable width axis), self-hosted.
 
+Light and dark mode: follows the device setting until a visitor uses the toggle in the nav, then remembers their choice. The gear glows in dark mode and becomes solid IEEE-blue dots in light mode. Colours live as CSS variables at the top of `src/styles.css`, with the light values under `:root[data-theme='light']`.
+
 Performance: Three.js is lazy-loaded after the page text; particle count drops on phones and low-core devices; rendering pauses in background tabs; `prefers-reduced-motion` turns off smooth scroll, particle flight, pinned animation and the falling pile (the team defaults to a list); no-WebGL browsers get a static logo.
 
 ## Run locally

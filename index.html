@@ -5,7 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IEEE TEMS SRM: Technology and Engineering Management Society</title>
     <meta name="description" content="The IEEE TEMS student chapter at SRM IST, Kattankulathur. Where SRM engineers learn to manage, fund and pitch what they build. Home of Pitch Perfect." />
-    <meta name="theme-color" content="#f2f4f7" />
+    <meta name="theme-color" content="#04080f" />
+    <script>
+      // Set the theme before first paint so there's no flash: saved choice, else the device setting.
+      (function () {
+        var t = null
+        try { t = localStorage.getItem('tems-theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f5f9')
+      })()
+    </script>
     <link rel="icon" type="image/png" href="brand/tems.png" />
     <meta property="og:title" content="IEEE TEMS SRM" />
     <meta property="og:description" content="Where SRM engineers learn to manage, fund and pitch what they build." />

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { reducedMotion } from '../lib/motion'
+import { currentTheme, onThemeChange } from '../lib/theme'
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 
@@ -25,7 +26,7 @@ export function Backdrop() {
         return
       }
       const small = window.innerWidth < 700 || navigator.hardwareConcurrency <= 4
-      field = new GearField(canvas, { count: small ? 14000 : 34000, logoUrl: 'brand/tems.png', reducedMotion: reducedMotion() })
+      field = new GearField(canvas, { count: small ? 14000 : 34000, logoUrl: 'brand/tems.png', reducedMotion: reducedMotion(), light: currentTheme() === 'light' })
       field.init().catch(() => setFallback(true))
       update()
     })
@@ -46,7 +47,9 @@ export function Backdrop() {
       // Dim while content sits on top; reduced motion just fades the gear.
       field.targets.dim = rm ? Math.max(0.25, 1 - out * 0.75) * (1 - back) + back * 0.6 : 1 - out * (1 - back) * 0.55 - back * 0.35
     }
+    const offTheme = onThemeChange((t) => field?.setLight(t === 'light'))
     return () => {
+      offTheme()
       cancelled = true
       cancelAnimationFrame(raf)
       field?.dispose()
