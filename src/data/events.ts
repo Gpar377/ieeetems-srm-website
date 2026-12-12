@@ -10,11 +10,24 @@ export type ChapterEvent = {
   dateLabel: string
   location: string
   summary: string
+  /** Photos in public/events/. Up to two show on the card. Keep each under ~250 KB. */
+  images?: { src: string; alt: string }[]
   segments?: { name: string; what: string }[]
   registerUrl?: string
 }
 
 export const events: ChapterEvent[] = [
+  {
+    id: 'ieee-tech-for-good',
+    title: 'IEEE Tech for Good',
+    start: '2026-03-14T09:00:00+05:30',
+    end: '2026-03-14T16:00:00+05:30',
+    dateLabel: '14 March 2026',
+    location: 'Sri Sairam Engineering College, Chennai',
+    summary:
+      "Held alongside IEEE Madras Section's HUB Congress for student branch officers. Our team represented the chapter and came back with certificates.",
+    images: [{ src: 'events/tech-for-good.jpg', alt: 'TEMS SRM members holding certificates at IEEE Tech for Good, Sri Sairam Engineering College' }],
+  },
   {
     id: 'ieeextreme-20',
     title: 'IEEEXtreme 20.0',
@@ -48,6 +61,10 @@ export const events: ChapterEvent[] = [
       { name: 'Pitch Roulette', what: 'Round-robin pitching, rated by peers' },
     ],
     registerUrl: 'https://konfhub.com/pitchperfect20',
+    images: [
+      { src: 'events/pitch-perfect-2-a.jpg', alt: 'Pitch Perfect 2.0 participants together in front of the event screen' },
+      { src: 'events/pitch-perfect-2-b.jpg', alt: 'Pitch Perfect 2.0 group photo' },
+    ],
   },
   {
     id: 'pitch-perfect-1',
@@ -58,5 +75,19 @@ export const events: ChapterEvent[] = [
     location: 'SRM IST, Kattankulathur',
     summary:
       'The first edition: expert talks, team-built pitch decks and mentoring from young professionals, built around validating before building.',
+    images: [
+      { src: 'events/pitch-perfect-1-a.jpg', alt: 'Pitch Perfect 1.0 participants in front of the event screen' },
+      { src: 'events/pitch-perfect-1-b.jpg', alt: 'Pitch Perfect 1.0 winners with their certificates and prize cheque' },
+    ],
+  },
+  {
+    id: 'inauguration',
+    title: 'Chapter inauguration',
+    start: '2024-08-20T10:00:00+05:30',
+    end: '2024-08-20T13:00:00+05:30',
+    dateLabel: '20 August 2024',
+    location: 'Ramanujan Hall, SRM IST, Kattankulathur',
+    summary:
+      'IEEE TEMS SRM opened as an official IEEE student branch chapter, organised by the Department of Computing Technologies. Guests: Dr. P. Sakthivel, Chairman of IEEE Madras Section, and Mr. Vinish Sivasankaran, Cloud Engineer at SIFY.',
   },
 ]

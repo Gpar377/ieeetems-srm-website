@@ -86,6 +86,13 @@ export function Events() {
                 <p className="ev__date">{e.dateLabel}, {e.location}</p>
                 <h3 id={`ev-${e.id}`}>{e.title}</h3>
                 <p>{e.summary}</p>
+                {e.images && e.images.length > 0 && (
+                  <div className={`ev__images ev__images--${Math.min(e.images.length, 2)}`}>
+                    {e.images.slice(0, 2).map((img) => (
+                      <img key={img.src} src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+                    ))}
+                  </div>
+                )}
                 {e.segments && (
                   <ul className="ev__segs">
                     {e.segments.map((s) => (
