@@ -26,6 +26,12 @@ export const board: Member[] = [
     quote: 'Veni, vidi, vici.',
   },
   {
+    name: 'Parthiv Gopa',
+    role: 'Associate Tech Lead',
+    photo: 'team/parthiv.jpg',
+    github: 'https://github.com/Gpar377',
+  },
+  {
     name: 'A J Madhoomitha',
     role: 'Head of Operations',
     quote: 'Driven by purpose, inspired by possibilities.',
