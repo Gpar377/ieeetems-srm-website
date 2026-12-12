@@ -63,6 +63,7 @@ export const board: Member[] = [
   {
     name: 'Kaartish Maheswaran',
     role: 'Head of Design',
+    photo: 'team/kaartish.jpg',
     team: 'Design and Creatives',
     github: 'https://github.com/kaartish',
     quote: '🖖',
