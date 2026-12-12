@@ -36,6 +36,19 @@ Never name a secret `VITE_…`. Vite copies those into the public bundle, which 
 
 Both forms use the same Google Sheet and webhook. Also update the Recruitment line in `api/ask.js` so the assistant gives the right answer.
 
+## Contact form → email (Resend)
+
+Messages from the Contact form can go straight to the board's inboxes:
+
+1. Create a Resend account and **verify your domain** there (Resend → Domains). Without a verified domain, Resend only delivers to the account owner's own address.
+2. In Vercel, set:
+   - `RESEND_API_KEY`: the API key from Resend
+   - `CONTACT_EMAIL_TO`: who gets the messages, comma-separated
+   - `CONTACT_EMAIL_FROM`: the sender, on your verified domain, e.g. `IEEE TEMS SRM <contact@your-domain.in>`
+3. Redeploy.
+
+Hitting Reply on one of these emails answers the person who wrote in. If the Sheet webhook below is also set, every message is logged there too, and the form still works if one of the two routes is down.
+
 ## Forms → Google Sheet
 
 1. Create a Google Sheet (for example "TEMS applications") using the chapter's Google account.
