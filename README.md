@@ -1,6 +1,6 @@
 # IEEE TEMS SRM website
 
-The chapter site. The hero is the TEMS logo rebuilt from ~34,000 WebGL particles: your cursor parts them, scrolling scatters them into a starfield you fly through, and they reassemble at "Join the chapter". Then come pinned kinetic type, a horizontal events gallery, and the board as a physics pile you can grab and throw.
+The chapter site. The hero is the TEMS logo rebuilt from ~34,000 WebGL particles: your cursor parts them, scrolling scatters them into a starfield you fly through, and they reassemble at "Join the chapter". Then come pinned kinetic type, a horizontal events gallery, and the board as a list, an org tree, or a physics pile you can grab and throw.
 
 Vite + React + TypeScript · Three.js (custom shaders) · GSAP ScrollTrigger · Lenis · Matter.js · two Vercel serverless functions. Font: Archivo (variable width axis), self-hosted.
 
@@ -51,7 +51,7 @@ Everything lives in `src/data/`:
 | --- | --- |
 | `site.ts` | Chapter name, one-liner, member count, links, the three tracks (with their verbs) |
 | `events.ts` | Events. Give an event a future `start` date and the site shows a live countdown plus Register and Add to calendar buttons for it. |
-| `team.ts` | Board and advisors. Photos go in `public/team/` as 4:5 portraits, about 560×700. They become cards in the physics pile automatically. |
+| `team.ts` | Board and advisors, in display order. `team` sets each person's branch in the Tree view (the chair has none). Photos go in `public/team/` as 4:5 portraits, about 560×700; without one the card shows initials. |
 
 The assistant's facts are in `api/ask.js` (`FACTS`). Update them when events or the board change, because the assistant is told to answer only from them.
 

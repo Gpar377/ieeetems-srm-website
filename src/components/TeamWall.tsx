@@ -203,44 +203,92 @@ function GridCard({ m }: { m: Member }) {
   )
 }
 
+/** Small person row used in the Tree view. */
+function Node({ m, root = false }: { m: Member; root?: boolean }) {
+  const href = m.linkedin ?? m.github
+  const inner = (
+    <>
+      {m.photo ? (
+        <img src={m.photo} alt="" loading="lazy" width="560" height="700" />
+      ) : (
+        <span className="initials initials--sm" aria-hidden="true">{initials(m.name)}</span>
+      )}
+      <span className="node__text">
+        <span className="node__name">{m.name}</span>
+        <span className="node__role">{m.role}</span>
+      </span>
+    </>
+  )
+  const cls = `node ${root ? 'node--root' : ''}`
+  return href ? (
+    <a className={cls} href={href} target="_blank" rel="noopener noreferrer">{inner}</a>
+  ) : (
+    <div className={cls}>{inner}</div>
+  )
+}
+
+/** The board as an org tree: the chair at the root, one branch per team. */
+function Tree() {
+  const root = board.find((m) => !m.team) ?? board[0]
+  const teams: { name: string; people: Member[] }[] = []
+  for (const m of board) {
+    if (m === root || !m.team) continue
+    const t = teams.find((x) => x.name === m.team)
+    if (t) t.people.push(m)
+    else teams.push({ name: m.team, people: [m] })
+  }
+  return (
+    <div className="tree">
+      <div className="tree__root">
+        <Node m={root} root />
+      </div>
+      <ul className="tree__branches" style={{ ['--n' as string]: teams.length }}>
+        {teams.map((t) => (
+          <li className="tree__branch" key={t.name}>
+            <h3 className="tree__team">{t.name}</h3>
+            <ul className="tree__people">
+              {t.people.map((m) => (
+                <li key={m.name}>
+                  <Node m={m} />
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+type View = 'list' | 'tree' | 'pile'
+const views: { id: View; label: string }[] = [
+  { id: 'list', label: 'List' },
+  { id: 'tree', label: 'Tree' },
+  { id: 'pile', label: 'Pile' },
+]
+const ledes: Record<View, string> = {
+  list: 'The people running the chapter this year.',
+  tree: 'How the chapter is run: the chair at the top, then each team.',
+  pile: "The same people, as a pile. Grab one and throw them around, they're used to it.",
+}
+
 export function TeamWall() {
-  const [view, setView] = useState<'pile' | 'list'>(() => (typeof window !== 'undefined' && reducedMotion() ? 'list' : 'pile'))
-  const [items] = useState<Item[]>(() => {
-    const all: Item[] = [...board.map((m) => ({ kind: 'member', m }) as Item), ...stickers]
-    return all
-  })
+  const [view, setView] = useState<View>('list')
+  const [items] = useState<Item[]>(() => [...board.map((m) => ({ kind: 'member', m }) as Item), ...stickers])
 
   return (
     <section id="team" className="team" aria-labelledby="team-h">
       <div className="team__head">
         <h2 id="team-h" className="display">The board</h2>
-        <p className="lede">The people running the chapter this year. Grab one and throw them around, they're used to it.</p>
+        <p className="lede">{ledes[view]}</p>
         <div className="seg" role="group" aria-label="Team view">
-          <button aria-pressed={view === 'pile'} onClick={() => setView('pile')}>Pile</button>
-          <button aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
+          {views.map((v) => (
+            <button key={v.id} aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.label}</button>
+          ))}
         </div>
       </div>
 
-      {view === 'pile' ? (
-        <div className="wall-wrap">
-          <Wall items={items} />
-          {/* Same people, readable by screen readers and keyboard. */}
-          <ul className="visually-hidden">
-            {board.map((m) => (
-              <li key={m.name}>{(m.linkedin ?? m.github) ? <a href={m.linkedin ?? m.github}>{m.name}, {m.role}</a> : `${m.name}, ${m.role}`}</li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <ul className="grid-team">
-          {board.map((m) => (
-            <li key={m.name}>
-              <GridCard m={m} />
-            </li>
-          ))}
-        </ul>
-      )}
-
+      {/* The founding advisor sits above the board in every view, not inside it. */}
       <div className="advisor">
         {advisors.map((a) => (
           <a key={a.name} href={a.linkedin} target="_blank" rel="noopener noreferrer" className="advisor__card">
@@ -253,6 +301,30 @@ export function TeamWall() {
           </a>
         ))}
       </div>
+
+      {view === 'list' && (
+        <ul className="grid-team">
+          {board.map((m) => (
+            <li key={m.name}>
+              <GridCard m={m} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {view === 'tree' && <Tree />}
+
+      {view === 'pile' && (
+        <div className="wall-wrap">
+          <Wall items={items} />
+          {/* Same people, readable by screen readers and keyboard. */}
+          <ul className="visually-hidden">
+            {board.map((m) => (
+              <li key={m.name}>{(m.linkedin ?? m.github) ? <a href={m.linkedin ?? m.github}>{m.name}, {m.role}</a> : `${m.name}, ${m.role}`}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   )
 }
