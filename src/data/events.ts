@@ -18,15 +18,15 @@ export type ChapterEvent = {
 
 export const events: ChapterEvent[] = [
   {
-    id: 'ieee-tech-for-good',
-    title: 'IEEE Tech for Good',
+    id: 'ieee-hub-congress',
+    title: 'IEEE HUB Congress',
     start: '2026-03-14T09:00:00+05:30',
     end: '2026-03-14T16:00:00+05:30',
     dateLabel: '14 March 2026',
     location: 'Sri Sairam Engineering College, Chennai',
     summary:
-      "Held alongside IEEE Madras Section's HUB Congress for student branch officers. Our team represented the chapter and came back with certificates.",
-    images: [{ src: 'events/tech-for-good.jpg', alt: 'TEMS SRM members holding certificates at IEEE Tech for Good, Sri Sairam Engineering College' }],
+      "IEEE Madras Section's Student Branch Officers' Meet, run by its Student Activities Committee. Our team represented the chapter and came back with certificates.",
+    images: [{ src: 'events/hub-congress.jpg', alt: 'TEMS SRM members holding certificates at the IEEE HUB Congress, Sri Sairam Engineering College' }],
   },
   {
     id: 'ieeextreme-20',
