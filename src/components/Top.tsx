@@ -18,7 +18,6 @@ export function Nav() {
       <nav aria-label="Sections" className="nav__links">
         <a href="#tracks">What we do</a>
         <a href="#events">Events</a>
-        <a href="#roulette">Roulette</a>
         <a href="#team">Team</a>
         <a href="#contact" className="pill">{chapter.recruitmentOpen ? 'Join' : 'Contact'}</a>
       </nav>

@@ -3,7 +3,6 @@ import { Backdrop } from './components/Backdrop'
 import { Hero, Nav } from './components/Top'
 import { Manifesto } from './components/Manifesto'
 import { Events } from './components/Events'
-import { Roulette } from './components/Roulette'
 import { TeamWall } from './components/TeamWall'
 import { Ask } from './components/Ask'
 import { Join } from './components/Join'
@@ -29,7 +28,6 @@ export default function App() {
         <Hero />
         <Manifesto />
         <Events />
-        <Roulette />
         <TeamWall />
         <Ask />
         {chapter.recruitmentOpen ? <Join /> : <Contact />}
